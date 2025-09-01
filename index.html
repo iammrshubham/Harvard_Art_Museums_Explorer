@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harvard Art Museums Explorer</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header__container">
+            <div class="header__brand">
+                <h1 class="header__title">Harvard Art Museums Explorer</h1>
+                <p class="header__subtitle">Discover world-class art collections</p>
+            </div>
+            <div class="header__controls">
+                <div class="api-key-section">
+                    <label for="apiKey" class="form-label">API Key</label>
+                    <input type="password" id="apiKey" class="form-control api-key-input" placeholder="Enter your API key" />
+                    <button type="button" class="btn btn--sm btn--secondary" id="toggleApiKey">Show</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="main-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar__header">
+                <h3>Explore Categories</h3>
+            </div>
+            <nav class="sidebar__nav">
+                <ul class="category-list" id="categoryList">
+                    <!-- Categories will be populated by JavaScript -->
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-container">
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" class="form-control search-input" placeholder="Search artworks, artists, exhibitions..." />
+                        <button type="button" class="btn btn--primary search-btn" id="searchBtn">
+                            <span class="search-icon">🔍</span>
+                            Search
+                        </button>
+                    </div>
+                    <div class="search-filters">
+                        <select id="sortBy" class="form-control filter-select">
+                            <option value="">Sort by</option>
+                            <option value="dated">Date</option>
+                            <option value="title">Title</option>
+                            <option value="culture">Culture</option>
+                        </select>
+                        <select id="pageSize" class="form-control filter-select">
+                            <option value="20">20 per page</option>
+                            <option value="40">40 per page</option>
+                            <option value="60">60 per page</option>
+                            <option value="100">100 per page</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Current Category Display -->
+            <section class="category-header">
+                <h2 id="currentCategory">Objects</h2>
+                <p id="categoryDescription">Artworks and artifacts from the Harvard Art Museums collection</p>
+            </section>
+
+            <!-- Loading State -->
+            <div class="loading-container hidden" id="loadingContainer">
+                <div class="loading-spinner"></div>
+                <p>Loading amazing artworks...</p>
+            </div>
+
+            <!-- Error State -->
+            <div class="error-container hidden" id="errorContainer">
+                <div class="error-icon">⚠️</div>
+                <h3>Oops! Something went wrong</h3>
+                <p id="errorMessage">Please check your API key and try again.</p>
+                <button type="button" class="btn btn--primary" id="retryBtn">Try Again</button>
+            </div>
+
+            <!-- Results Grid -->
+            <section class="results-section">
+                <div class="results-grid" id="resultsGrid">
+                    <!-- Results will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Pagination -->
+            <nav class="pagination-container hidden" id="paginationContainer">
+                <div class="pagination-info">
+                    <span id="resultsInfo">Showing 0 results</span>
+                </div>
+                <div class="pagination-controls">
+                    <button type="button" class="btn btn--outline" id="prevBtn" disabled>Previous</button>
+                    <div class="page-numbers" id="pageNumbers">
+                        <!-- Page numbers will be populated by JavaScript -->
+                    </div>
+                    <button type="button" class="btn btn--outline" id="nextBtn">Next</button>
+                </div>
+            </nav>
+        </main>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal hidden" id="detailModal">
+        <div class="modal__backdrop"></div>
+        <div class="modal__content">
+            <div class="modal__header">
+                <button type="button" class="modal__close" id="modalClose">&times;</button>
+            </div>
+            <div class="modal__body" id="modalBody">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Welcome Message -->
+    <div class="welcome-message" id="welcomeMessage">
+        <div class="welcome-content">
+            <h2>Welcome to Harvard Art Museums Explorer!</h2>
+            <p>To get started, please enter your API key in the header above. Don't have one? <a href="https://docs.google.com/forms/d/1Fe1H4nOhFkrLpaeBpLAnSrIMYvcAxnYWm0IU9a6IkFA/viewform" target="_blank">Request your free API key here</a>.</p>
+            <p>You can also explore the demo data by clicking on different categories in the sidebar.</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
